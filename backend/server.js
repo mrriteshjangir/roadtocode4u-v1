@@ -11,7 +11,12 @@ const PORT = process.env.PORT || 4000;
 
 require('dotenv').config()
 
-const mongoURI = "set-in-env";
+const mongoURI = process.env.ATLAS_URI;
+
+if (!mongoURI) {
+    console.error("ATLAS_URI is not set. Add it to backend/.env (see .env.example).");
+    process.exit(1);
+}
 
 let Student = require('./models/student.model');
 
